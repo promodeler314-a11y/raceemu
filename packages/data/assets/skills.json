@@ -2714,11 +2714,6 @@
         "conditions": [
           [
             {
-              "type": "is_badstart",
-              "operator": "==",
-              "value": 0
-            },
-            {
               "type": "order",
               "operator": "<=",
               "value": 3
@@ -2729,7 +2724,7 @@
               "value": 1
             },
             {
-              "type": "order_rate_in20_continue",
+              "type": "order_rate_in50_continue",
               "operator": "==",
               "value": 1
             }
@@ -2748,11 +2743,6 @@
         "index": 2,
         "conditions": [
           [
-            {
-              "type": "is_badstart",
-              "operator": "==",
-              "value": 0
-            },
             {
               "type": "order",
               "operator": "<=",
@@ -2775,9 +2765,9 @@
       }
     ],
     "info": [
-      "出遅れていない場合最終直線で3番手以内だと速度が上がる先団をキープしていた場合はすごく上がる",
-      "「出遅れ無し、順位<=3、最終直線、順位率20以前維持（チャンミ～2/LoH～3）」、目標速度4500、持続5.0",
-      "「出遅れ無し、順位<=3、最終直線」、目標速度3500、持続5.0"
+      "最終直線で3番手以内だと速度が上がる前方をキープしていた場合はすごく上がる",
+      "「順位<=3、最終直線、順位率50以前維持（チャンミ～5/LoH～6）」、目標速度4500、持続5.0",
+      "「順位<=3、最終直線」、目標速度3500、持続5.0"
     ]
   },
   {
@@ -5995,12 +5985,39 @@
           }
         ],
         "duration": 3.0
+      },
+      {
+        "skillId": "100751",
+        "index": 3,
+        "conditions": [
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 2
+            },
+            {
+              "type": "phase",
+              "operator": "==",
+              "value": 3
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "targetSpeed",
+            "value": 2500,
+            "special": 42
+          }
+        ],
+        "duration": 3.0
       }
     ],
     "info": [
       "終盤が迫ったとき、中間地点、最終盤の3回、短い間速度が少し上がるマイルか中距離なら効果が増える＜芝＞",
       "「中盤後半、芝」、目標速度2500(特殊42)、持続3.0",
-      "「上記効果発動後、距離割合50～51」、目標速度2500(特殊42)、持続3.0"
+      "「上記効果発動後、距離割合50～51」、目標速度2500(特殊42)、持続3.0",
+      "「上記効果発動後、終盤後半」、目標速度2500(特殊42)、持続3.0"
     ]
   },
   {
@@ -10607,7 +10624,7 @@
     "info": [
       "中盤コーナーで前方だと短い間すごく前に出る、中距離なら短い間とてつもなく前に出た後、全開スパート中どこかで3番手以内だと短い間伸びを見せる＜芝＞",
       "「中盤、コーナー、順位率50以下（チャンミ～5/LoH～6）、芝」、現在速度4500(特殊36)、持続3.0",
-      "「上記効果発動後、全開スパート、順位<=3、中距離」、伸びを見せる4000、持続2.0"
+      "「上記効果発動後、全開スパート中ランダム、順位<=3、中距離」、伸びを見せる4000、持続2.0"
     ]
   },
   {
@@ -11291,7 +11308,7 @@
     "info": [
       "終盤に中団以降で余力十分なら前に出る「聖女の試練」で速度を上げているとその後全開スパート中どこかで短い間少し伸びを見せる＜マイル/中距離＞",
       "「マイル」または「中距離」の後「終盤前半、最大スパート、順位率40以上（チャンミ4～/LoH5～）」、現在速度3500、持続5.0",
-      "「上記効果発動後、全開スパート、スキル1つ目の条件で発動==204452」、伸びを見せる3000、持続2.0"
+      "「上記効果発動後、全開スパート中ランダム、スキル1つ目の条件で発動==204452」、伸びを見せる3000、持続2.0"
     ]
   },
   {
@@ -19526,6 +19543,91 @@
     ]
   },
   {
+    "id": "111111",
+    "name": "夜空結ぶribbon",
+    "rarity": "unique",
+    "group": 11111,
+    "type": "speed",
+    "activateLot": 0,
+    "holder": "[ソアー・ウィズ・ドリームズ]エアメサイア",
+    "invokes": [
+      {
+        "skillId": "111111",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "distance_rate",
+              "operator": ">=",
+              "value": 50
+            }
+          ]
+        ],
+        "preConditions": [
+          [
+            {
+              "type": "phase",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "change_order_onetime",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "type": "order_rate",
+              "operator": ">=",
+              "value": 40
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 1500
+          }
+        ],
+        "duration": 6.0
+      },
+      {
+        "skillId": "111111",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "change_order_up_end_after",
+              "operator": ">=",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 4500
+          }
+        ],
+        "duration": 3.0
+      }
+    ],
+    "info": [
+      "中盤に追い抜かれて中団以降にいるとレース後半にわずかに前に出続ける中距離ならその後終盤以降に追い抜くと短い間すごく前に出る",
+      "「中盤、追い抜かれ、順位率40以上（チャンミ4～/LoH5～）」の後「距離割合>=50」、現在速度1500、持続6.0",
+      "「上記効果発動後、中距離、終盤追い抜き>=1」、現在速度4500、持続3.0"
+    ]
+  },
+  {
     "id": "111131",
     "name": "渚のヴィーナスタイム♡",
     "rarity": "unique",
@@ -19842,6 +19944,108 @@
       "残り1000m地点で後方だと少しの間少し前に出る、長距離ならその後終盤以降のコーナーで追い抜いていた場合最終直線で短い間速度が上がる",
       "「順位率50以上（チャンミ5～/LoH6～）、残り距離999～1001」、現在速度2500、持続4.0",
       "「長距離、終盤、コーナー、追い抜き、上記効果発動後」の後「最終直線」、目標速度3500、持続3.0"
+    ]
+  },
+  {
+    "id": "111211",
+    "name": "届くは天使のオベーション",
+    "rarity": "unique",
+    "group": 11121,
+    "type": "speed",
+    "activateLot": 0,
+    "holder": "[Décoration sacrée]デュランダル",
+    "invokes": [
+      {
+        "skillId": "111211",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 4
+            },
+            {
+              "type": "distance_rate",
+              "operator": ">=",
+              "value": 50
+            },
+            {
+              "type": "order_rate",
+              "operator": ">=",
+              "value": 40
+            },
+            {
+              "type": "ground_type",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 3500
+          }
+        ],
+        "duration": 3.0
+      },
+      {
+        "skillId": "111211",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "is_overtake",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "is_overtake",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 3500
+          },
+          {
+            "type": "heal",
+            "value": -200
+          }
+        ],
+        "duration": 3.0
+      }
+    ],
+    "info": [
+      "レース後半に中団以降だと短い間前に出る、短距離かマイルレースならその後追い抜こうとすると持久力を少し使って短い間前に出る＜追込・芝＞",
+      "「追込、距離割合>=50、順位率40以上（チャンミ4～/LoH5～）、芝」、現在速度3500、持続3.0",
+      "「上記効果発動後、追い抜きモード、短距離」または「上記効果発動後、追い抜きモード、マイル」、現在速度3500、体力-200、持続3.0"
     ]
   },
   {
@@ -20946,7 +21150,7 @@
     "info": [
       "中盤始めのどこかで先団だと速度を上げ続ける、長距離レースならその後全開スパート中どこかで3番手以内だと短い間少し伸びを見せる＜逃げ・芝＞",
       "「逃げ、芝、中盤前半ランダム、順位率40以下（チャンミ～4/LoH～5）」、目標速度3500、持続6.0",
-      "「上記効果発動後、全開スパート、順位<=3、長距離」、伸びを見せる3000、持続2.0"
+      "「上記効果発動後、全開スパート中ランダム、順位<=3、長距離」、伸びを見せる3000、持続2.0"
     ]
   },
   {
@@ -25719,11 +25923,6 @@
         "conditions": [
           [
             {
-              "type": "is_badstart",
-              "operator": "==",
-              "value": 0
-            },
-            {
               "type": "order",
               "operator": "<=",
               "value": 3
@@ -25734,7 +25933,7 @@
               "value": 1
             },
             {
-              "type": "order_rate_in20_continue",
+              "type": "order_rate_in50_continue",
               "operator": "==",
               "value": 1
             }
@@ -25753,11 +25952,6 @@
         "index": 2,
         "conditions": [
           [
-            {
-              "type": "is_badstart",
-              "operator": "==",
-              "value": 0
-            },
             {
               "type": "order",
               "operator": "<=",
@@ -25780,9 +25974,9 @@
       }
     ],
     "info": [
-      "出遅れていない場合最終直線で3番手以内だと速度がわずかに上がる先団をキープしていた場合は少し上がる",
-      "「出遅れ無し、順位<=3、最終直線、順位率20以前維持（チャンミ～2/LoH～3）」、目標速度2500、持続3.0",
-      "「出遅れ無し、順位<=3、最終直線」、目標速度1500、持続3.0"
+      "最終直線で3番手以内だと速度がわずかに上がる前方をキープしていた場合は少し上がる",
+      "「順位<=3、最終直線、順位率50以前維持（チャンミ～5/LoH～6）」、目標速度2500、持続3.0",
+      "「順位<=3、最終直線」、目標速度1500、持続3.0"
     ]
   },
   {
@@ -28949,12 +29143,38 @@
           }
         ],
         "duration": 1.8
+      },
+      {
+        "skillId": "900751",
+        "index": 3,
+        "conditions": [
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 2
+            },
+            {
+              "type": "phase",
+              "operator": "==",
+              "value": 3
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "targetSpeed",
+            "value": 500
+          }
+        ],
+        "duration": 1.8
       }
     ],
     "info": [
       "終盤が迫ったとき、中間地点、最終盤の3回、短い間速度がちょっと上がる＜芝＞",
       "「中盤後半、芝」、目標速度500、持続1.8",
-      "「上記効果発動後、距離割合50～51」、目標速度500、持続1.8"
+      "「上記効果発動後、距離割合50～51」、目標速度500、持続1.8",
+      "「上記効果発動後、終盤後半」、目標速度500、持続1.8"
     ]
   },
   {
@@ -40369,6 +40589,90 @@
     ]
   },
   {
+    "id": "911111",
+    "name": "夜空結ぶribbon",
+    "rarity": "inherit",
+    "group": 11111,
+    "type": "speed",
+    "sp": 200,
+    "invokes": [
+      {
+        "skillId": "911111",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "distance_rate",
+              "operator": ">=",
+              "value": 50
+            }
+          ]
+        ],
+        "preConditions": [
+          [
+            {
+              "type": "phase",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "change_order_onetime",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "type": "order_rate",
+              "operator": ">=",
+              "value": 40
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 350
+          }
+        ],
+        "duration": 3.6
+      },
+      {
+        "skillId": "911111",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "change_order_up_end_after",
+              "operator": ">=",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 2500
+          }
+        ],
+        "duration": 1.8
+      }
+    ],
+    "info": [
+      "中盤に追い抜かれて中団以降にいるとレース後半にほんのわずかに前に出続ける、中距離ならその後終盤以降に追い抜くと短い間少し前に出る",
+      "「中盤、追い抜かれ、順位率40以上（チャンミ4～/LoH5～）」の後「距離割合>=50」、現在速度350、持続3.6",
+      "「上記効果発動後、中距離、終盤追い抜き>=1」、現在速度2500、持続1.8"
+    ]
+  },
+  {
     "id": "911131",
     "name": "渚のヴィーナスタイム♡",
     "rarity": "inherit",
@@ -40637,6 +40941,55 @@
       "残り1000m地点で後方だと少しの間ちょっと前に出る、長距離ならその後終盤以降のコーナーで追い抜いていた場合最終直線で短い間速度がわずかに上がる",
       "「順位率50以上（チャンミ5～/LoH6～）、残り距離999～1001」、現在速度500、持続2.4",
       "「長距離、終盤、コーナー、追い抜き、上記効果発動後」の後「最終直線」、目標速度1500、持続1.8"
+    ]
+  },
+  {
+    "id": "911211",
+    "name": "届くは天使のオベーション",
+    "rarity": "inherit",
+    "group": 11121,
+    "type": "speed",
+    "sp": 200,
+    "invokes": [
+      {
+        "skillId": "911211",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 4
+            },
+            {
+              "type": "distance_rate",
+              "operator": ">=",
+              "value": 50
+            },
+            {
+              "type": "order_rate",
+              "operator": ">=",
+              "value": 40
+            },
+            {
+              "type": "ground_type",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 1500
+          }
+        ],
+        "duration": 1.8
+      }
+    ],
+    "info": [
+      "レース後半に中団以降だと短い間わずかに前に出る＜追込・芝＞",
+      "「追込、距離割合>=50、順位率40以上（チャンミ4～/LoH5～）、芝」、現在速度1500、持続1.8"
     ]
   },
   {
@@ -44036,6 +44389,96 @@
     "info": [
       "右回りコースならスピードとパワーがすごく上がる",
       "「右回り」、スピード80、パワー80、持続0"
+    ]
+  },
+  {
+    "id": "111901121",
+    "name": "暮れに刻む誉れ",
+    "rarity": "evo",
+    "group": 20001,
+    "type": "multi",
+    "sp": 330,
+    "activateLot": 0,
+    "holder": "[夢路のよすが]ドリームジャーニー",
+    "invokes": [
+      {
+        "skillId": "111901121",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "track_id",
+              "operator": "==",
+              "value": 10005
+            },
+            {
+              "type": "course_distance",
+              "operator": "==",
+              "value": 2500
+            },
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 4
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "passiveSpeed",
+            "value": 600000
+          },
+          {
+            "type": "passivePower",
+            "value": 600000
+          }
+        ],
+        "cd": 0.0
+      },
+      {
+        "skillId": "111901121",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "is_lastspurt",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "preConditions": [
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "remain_distance",
+              "operator": "<=",
+              "value": 1000
+            },
+            {
+              "type": "order_rate_out50_continue",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 2000
+          }
+        ],
+        "duration": 0.9
+      }
+    ],
+    "info": [
+      "中山の2500mならスピードとパワーが上がる、その後残り1000mまで後方をキープするとラストスパートの最中なら加速力がわずかに上がる＜作戦・追込＞",
+      "「中山レース場、距離==2500、追込」、スピード60、パワー60、持続0",
+      "「上記効果発動後、残り距離<=1000、順位率50以降維持（チャンミ5～/LoH6～）」の後「ラストスパート」、加速2000、持続0.9"
     ]
   },
   {
@@ -54501,6 +54944,41 @@
               "type": "always",
               "operator": "==",
               "value": 1
+            },
+            {
+              "type": "track_id",
+              "operator": "==",
+              "value": 10006
+            },
+            {
+              "type": "course_distance",
+              "operator": "==",
+              "value": 2400
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 6000
+          }
+        ],
+        "duration": 1.2
+      },
+      {
+        "skillId": "102601111",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "always",
+              "operator": "==",
+              "value": 1
             }
           ]
         ],
@@ -54514,7 +54992,8 @@
       }
     ],
     "info": [
-      "スタート時に加速力がすごく上がる＜作戦・逃げ＞",
+      "スタート時に加速力がすごく上がる東京レース場の2400mのレースならものすごく上がる＜作戦・逃げ＞",
+      "「逃げ、常時、東京レース場、距離==2400」、加速6000、持続1.2",
       "「逃げ、常時」、加速5000、持続1.2"
     ]
   },
@@ -59708,6 +60187,94 @@
     ]
   },
   {
+    "id": "112102111",
+    "name": "エクラドレの剣閃",
+    "rarity": "evo",
+    "group": 20065,
+    "type": "multi",
+    "sp": 320,
+    "holder": "[Décoration sacrée]デュランダル",
+    "invokes": [
+      {
+        "skillId": "112102111",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "is_run_at_full_speed",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "preConditions": [
+          [
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 3500
+          }
+        ],
+        "duration": 4.0
+      },
+      {
+        "skillId": "112102111",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "phase_random",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "preConditions": [
+          [
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 5000
+          }
+        ],
+        "duration": 3.0
+      }
+    ],
+    "info": [
+      "レース終盤のどこかで加速力がすごく上がる、または全開スパート発動時にしばらくの間前に出る＜短距離/マイル＞",
+      "「短距離」または「マイル」の後「全開スパート」、現在速度3500、持続4.0",
+      "「短距離」または「マイル」の後「終盤前半ランダム」、加速5000、持続3.0"
+    ]
+  },
+  {
     "id": "200652",
     "name": "スプリントギア",
     "rarity": "normal",
@@ -60878,14 +61445,14 @@
               "value": 3
             },
             {
-              "type": "phase_random",
-              "operator": "==",
-              "value": 1
+              "type": "distance_rate",
+              "operator": ">=",
+              "value": 16
             },
             {
-              "type": "order",
+              "type": "distance_rate",
               "operator": "<=",
-              "value": 3
+              "value": 18
             }
           ]
         ],
@@ -60893,7 +61460,32 @@
           {
             "type": "heal",
             "value": 550
-          },
+          }
+        ]
+      },
+      {
+        "skillId": "102601211",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "phase_random",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "order_rate",
+              "operator": "<=",
+              "value": 50
+            }
+          ]
+        ],
+        "effects": [
           {
             "type": "targetSpeed",
             "value": 1500
@@ -60903,8 +61495,9 @@
       }
     ],
     "info": [
-      "レース中盤のどこかで3番手以内だと持久力を回復し速度がわずかに上がる＜中距離＞",
-      "「中距離、中盤ランダム、順位<=3」、体力550、目標速度1500、持続3.0"
+      "中盤突入時に持久力を回復するその後中盤のどこかで前方だと速度がわずかに上がる＜中距離＞",
+      "「中距離、距離割合16～18」、体力550、持続0.0",
+      "「上記効果発動後、中盤ランダム、順位率50以下（チャンミ～5/LoH～6）」、目標速度1500、持続3.0"
     ]
   },
   {
@@ -78988,7 +79581,7 @@
     "info": [
       "中盤に競り合うと持久力を少し回復し速度が上がる、中央の芝レースならその後全開スパート中どこかで中団以前だと伸びを見せる＜中距離/長距離＞",
       "「中距離」または「長距離」の後「中盤、横ブロック継続>=2」、目標速度3500、体力350、持続2.4",
-      "「上記効果発動後、芝、順位率70以下（チャンミ～6/LoH～8）、全開スパート、レース場>=10001、レース場<=10010」、伸びを見せる4000、持続1.2"
+      "「上記効果発動後、芝、順位率70以下（チャンミ～6/LoH～8）、全開スパート中ランダム、レース場>=10001、レース場<=10010」、伸びを見せる4000、持続1.2"
     ]
   },
   {
@@ -83937,6 +84530,86 @@
     ]
   },
   {
+    "id": "102601311",
+    "name": "“常識”を超えて",
+    "rarity": "evo",
+    "group": 20239,
+    "type": "multi",
+    "sp": 360,
+    "holder": "[MB-19890425]ミホノブルボン",
+    "invokes": [
+      {
+        "skillId": "102601311",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "phase_firsthalf_random",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "targetSpeed",
+            "value": 4500
+          },
+          {
+            "type": "heal",
+            "value": -400
+          }
+        ],
+        "duration": 2.7
+      },
+      {
+        "skillId": "102601311",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "is_activate_other_skill_detail",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "track_id",
+              "operator": "==",
+              "value": 10006
+            },
+            {
+              "type": "course_distance",
+              "operator": "==",
+              "value": 2400
+            },
+            {
+              "type": "phase",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 2000
+          }
+        ],
+        "duration": 0.9
+      }
+    ],
+    "info": [
+      "中盤始めのどこかで持久力をすごく使って速度がすごく上がる、東京レース場の2400mのレースならその後終盤に加速力がわずかに上がる＜作戦・逃げ＞",
+      "「中盤前半ランダム、逃げ」、目標速度4500、体力-400、持続2.7",
+      "「上記効果発動後、東京レース場、距離==2400、終盤前半」、加速2000、持続0.9"
+    ]
+  },
+  {
     "id": "106601111",
     "name": "出力1000万%！！",
     "rarity": "evo",
@@ -84549,6 +85222,99 @@
       "レース終盤以降に追い抜こうとすると加速力が上がるスキル発動時、最終コーナーにいるとすごく上がる＜短距離/マイル＞",
       "「短距離、終盤、追い抜きモード、最終コーナー以降、コーナー」または「マイル、終盤、追い抜きモード、最終コーナー以降、コーナー」、加速5000、持続2.0",
       "「短距離、終盤、追い抜きモード」または「マイル、終盤、追い抜きモード」、加速4000、持続2.0"
+    ]
+  },
+  {
+    "id": "112102211",
+    "name": "聖なるサーベラージュ",
+    "rarity": "evo",
+    "group": 20240,
+    "type": "multi",
+    "sp": 360,
+    "holder": "[Décoration sacrée]デュランダル",
+    "invokes": [
+      {
+        "skillId": "112102211",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "is_run_at_full_speed",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "preConditions": [
+          [
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 3500
+          }
+        ],
+        "duration": 4.0
+      },
+      {
+        "skillId": "112102211",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "phase",
+              "operator": ">=",
+              "value": 2
+            },
+            {
+              "type": "is_overtake",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "preConditions": [
+          [
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 5000
+          }
+        ],
+        "duration": 2.0
+      }
+    ],
+    "info": [
+      "レース終盤以降に追い抜こうとすると加速力がすごく上がる、または全開スパート発動時にしばらくの間前に出る＜短距離/マイル＞",
+      "「短距離」または「マイル」の後「全開スパート」、現在速度3500、持続4.0",
+      "「短距離」または「マイル」の後「終盤、追い抜きモード」、加速5000、持続2.0"
     ]
   },
   {
@@ -89723,7 +90489,7 @@
     "info": [
       "レース後半にすごく前に出る中山レース場でスタミナが十分に高いとその後全開スパート中どこかでわずかに伸びを見せる＜先行・中距離＞",
       "「中距離、先行、距離割合>=50」、現在速度4500、持続3.0",
-      "「上記効果発動後、全開スパート、中山レース場、基礎スタミナ>=1000」、伸びを見せる2000、持続3.0"
+      "「上記効果発動後、全開スパート中ランダム、中山レース場、基礎スタミナ>=1000」、伸びを見せる2000、持続3.0"
     ]
   },
   {
@@ -112010,7 +112776,7 @@
     "info": [
       "ラストスパートの最中なら加速力がわずかに上がりわずかに前に出るその後全開スパート中どこかで好位置だと伸びを見せる＜差し・中距離＞",
       "「差し、中距離、ラストスパート」、加速2000、現在速度1500、持続1.2",
-      "「上記効果発動後、全開スパート、順位率20～50（チャンミ2～5/LoH3～6）」、伸びを見せる4000、持続1.2"
+      "「上記効果発動後、全開スパート中ランダム、順位率20～50（チャンミ2～5/LoH3～6）」、伸びを見せる4000、持続1.2"
     ]
   },
   {
@@ -112184,7 +112950,7 @@
     "info": [
       "レース中盤のどこかでしばらくの間速度が少し上がるその後全開スパート中どこかで好位置だと伸びを見せる＜差し・中距離＞",
       "「差し、中距離、中盤ランダム」、目標速度2500、持続4.0",
-      "「上記効果発動後、全開スパート、順位率20～50（チャンミ2～5/LoH3～6）」、伸びを見せる4000、持続1.2"
+      "「上記効果発動後、全開スパート中ランダム、順位率20～50（チャンミ2～5/LoH3～6）」、伸びを見せる4000、持続1.2"
     ]
   },
   {
@@ -118160,7 +118926,7 @@
     ],
     "info": [
       "全開スパート中どこかでわずかに伸びを見せる＜中距離＞",
-      "「全開スパート、中距離」、伸びを見せる2000、持続2.0"
+      "「全開スパート中ランダム、中距離」、伸びを見せる2000、持続2.0"
     ]
   },
   {
@@ -118467,7 +119233,7 @@
     ],
     "info": [
       "全開スパート中どこかで少し前に出てちょっと伸びを見せる",
-      "「全開スパート」、現在速度2500、伸びを見せる1000、持続2.0"
+      "「全開スパート中ランダム」、現在速度2500、伸びを見せる1000、持続2.0"
     ]
   },
   {
@@ -122473,7 +123239,7 @@
     ],
     "info": [
       "全開スパート中どこかでわずかに伸びを見せる＜長距離＞",
-      "「全開スパート、長距離」、伸びを見せる2000、持続2.0"
+      "「全開スパート中ランダム、長距離」、伸びを見せる2000、持続2.0"
     ]
   },
   {
@@ -122825,7 +123591,7 @@
     "info": [
       "終盤が迫ったどこかでしばらくの間速度が上がる、マイルか中距離ならその後全開スパート中どこかで中団だと伸びを見せる＜作戦・差し＞",
       "「差し、中盤後半ランダム」、目標速度3500、持続4.0",
-      "「マイル」または「中距離」の後「上記効果発動後、全開スパート、順位率20～70（チャンミ2～6/LoH3～8）」、伸びを見せる4000、持続1.2"
+      "「マイル」または「中距離」の後「上記効果発動後、全開スパート中ランダム、順位率20～70（チャンミ2～6/LoH3～8）」、伸びを見せる4000、持続1.2"
     ]
   },
   {
@@ -122870,6 +123636,527 @@
     "info": [
       "レース終盤が迫ったどこかで中団以降だとしばらくの間速度がちょっと上がる＜作戦・差し＞",
       "「差し、中盤後半ランダム、順位率40以上（チャンミ4～/LoH5～）」、目標速度500、持続4.0"
+    ]
+  },
+  {
+    "id": "204781",
+    "name": "最適解",
+    "rarity": "rare",
+    "group": 20478,
+    "type": "speed",
+    "sp": 340,
+    "invokes": [
+      {
+        "skillId": "204781",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "phase_random",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 4
+            },
+            {
+              "type": "order_rate",
+              "operator": ">=",
+              "value": 40
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "targetSpeed",
+            "value": 3500
+          }
+        ],
+        "duration": 3.0
+      }
+    ],
+    "info": [
+      "レース中盤のどこかで中団以降だと速度が上がる＜差し・長距離＞",
+      "「中盤ランダム、差し、長距離、順位率40以上（チャンミ4～/LoH5～）」、目標速度3500、持続3.0"
+    ]
+  },
+  {
+    "id": "204782",
+    "name": "勝利の糸口",
+    "rarity": "normal",
+    "group": 20478,
+    "type": "speed",
+    "sp": 170,
+    "invokes": [
+      {
+        "skillId": "204782",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "phase_random",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 4
+            },
+            {
+              "type": "order_rate",
+              "operator": ">=",
+              "value": 40
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "targetSpeed",
+            "value": 1500
+          }
+        ],
+        "duration": 3.0
+      }
+    ],
+    "info": [
+      "レース中盤のどこかで中団以降だと速度がわずかに上がる＜差し・長距離＞",
+      "「中盤ランダム、差し、長距離、順位率40以上（チャンミ4～/LoH5～）」、目標速度1500、持続3.0"
+    ]
+  },
+  {
+    "id": "204821",
+    "name": "好循環",
+    "rarity": "rare",
+    "group": 20482,
+    "type": "speed",
+    "sp": 360,
+    "invokes": [
+      {
+        "skillId": "204821",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 2
+            },
+            {
+              "type": "all_corner_random",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "order_rate",
+              "operator": "<=",
+              "value": 50
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 3500
+          }
+        ],
+        "duration": 2.4
+      }
+    ],
+    "info": [
+      "いずれかのコーナーのどこかで前方だと前に出る＜作戦・先行＞",
+      "「先行、全コーナーからランダム、順位率50以下（チャンミ～5/LoH～6）」、現在速度3500、持続2.4"
+    ]
+  },
+  {
+    "id": "204822",
+    "name": "軌道に乗って",
+    "rarity": "normal",
+    "group": 20482,
+    "type": "speed",
+    "sp": 180,
+    "invokes": [
+      {
+        "skillId": "204822",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 2
+            },
+            {
+              "type": "all_corner_random",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "order_rate",
+              "operator": "<=",
+              "value": 50
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 1500
+          }
+        ],
+        "duration": 2.4
+      }
+    ],
+    "info": [
+      "いずれかのコーナーのどこかで前方だとわずかに前に出る＜作戦・先行＞",
+      "「先行、全コーナーからランダム、順位率50以下（チャンミ～5/LoH～6）」、現在速度1500、持続2.4"
+    ]
+  },
+  {
+    "id": "204921",
+    "name": "面壁九年",
+    "rarity": "rare",
+    "group": 20492,
+    "type": "speed",
+    "sp": 360,
+    "invokes": [
+      {
+        "skillId": "204921",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_rate_after_random",
+              "operator": "==",
+              "value": 50
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 3500
+          }
+        ],
+        "duration": 3.0
+      }
+    ],
+    "info": [
+      "レース後半のどこかで前に出る＜作戦・差し＞",
+      "「差し、距離50%以降」、現在速度3500、持続3.0"
+    ]
+  },
+  {
+    "id": "111102111",
+    "name": "百研一踏",
+    "rarity": "evo",
+    "group": 20492,
+    "type": "speed",
+    "sp": 360,
+    "holder": "[ソアー・ウィズ・ドリームズ]エアメサイア",
+    "invokes": [
+      {
+        "skillId": "111102111",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_rate_after_random",
+              "operator": "==",
+              "value": 50
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 4500
+          }
+        ],
+        "duration": 3.0
+      }
+    ],
+    "info": [
+      "レース後半のどこかですごく前に出る＜作戦・差し＞",
+      "「差し、距離50%以降」、現在速度4500、持続3.0"
+    ]
+  },
+  {
+    "id": "204922",
+    "name": "誠実な一歩",
+    "rarity": "normal",
+    "group": 20492,
+    "type": "speed",
+    "sp": 180,
+    "invokes": [
+      {
+        "skillId": "204922",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_rate_after_random",
+              "operator": "==",
+              "value": 50
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "speedWithDecel",
+            "value": 1500
+          }
+        ],
+        "duration": 3.0
+      }
+    ],
+    "info": [
+      "レース後半のどこかでわずかに前に出る＜作戦・差し＞",
+      "「差し、距離50%以降」、現在速度1500、持続3.0"
+    ]
+  },
+  {
+    "id": "204941",
+    "name": "閃脚気鋭・急",
+    "rarity": "rare",
+    "group": 20494,
+    "type": "acceleration",
+    "sp": 360,
+    "invokes": [
+      {
+        "skillId": "204941",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "is_lastspurt",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 2000
+          }
+        ],
+        "duration": 1.8
+      }
+    ],
+    "info": [
+      "ラストスパートの最中なら加速力がわずかに上がる＜差し・中距離＞",
+      "「差し、中距離、ラストスパート」、加速2000、持続1.8"
+    ]
+  },
+  {
+    "id": "111102211",
+    "name": "Sparkling Steps",
+    "rarity": "evo",
+    "group": 20494,
+    "type": "multi",
+    "sp": 360,
+    "holder": "[ソアー・ウィズ・ドリームズ]エアメサイア",
+    "invokes": [
+      {
+        "skillId": "111102211",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "is_lastspurt",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "type": "ground_type",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 2000
+          },
+          {
+            "type": "speedWithDecel",
+            "value": 2500
+          }
+        ],
+        "duration": 1.8
+      },
+      {
+        "skillId": "111102211",
+        "index": 2,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "is_lastspurt",
+              "operator": "==",
+              "value": 1
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 2000
+          }
+        ],
+        "duration": 1.8
+      }
+    ],
+    "info": [
+      "ラストスパートの最中なら加速力がわずかに上がるさらに芝のレースなら少し前に出る＜差し・中距離＞",
+      "「差し、中距離、ラストスパート、芝」、加速2000、現在速度2500、持続1.8",
+      "「差し、中距離、ラストスパート」、加速2000、持続1.8"
+    ]
+  },
+  {
+    "id": "204942",
+    "name": "閃脚気鋭・破",
+    "rarity": "normal",
+    "group": 20494,
+    "type": "acceleration",
+    "sp": 210,
+    "invokes": [
+      {
+        "skillId": "204942",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "phase_firstquarter_random",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 2000
+          }
+        ],
+        "duration": 1.8
+      }
+    ],
+    "info": [
+      "レース終盤始めの早めのどこかで加速力がわずかに上がる＜差し・中距離＞",
+      "「差し、中距離、終盤前1/8ランダム」、加速2000、持続1.8"
+    ]
+  },
+  {
+    "id": "204943",
+    "name": "閃脚気鋭・序",
+    "rarity": "normal",
+    "group": 20494,
+    "type": "acceleration",
+    "sp": 100,
+    "invokes": [
+      {
+        "skillId": "204943",
+        "index": 1,
+        "conditions": [
+          [
+            {
+              "type": "running_style",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "distance_type",
+              "operator": "==",
+              "value": 3
+            },
+            {
+              "type": "phase_firsthalf_random",
+              "operator": "==",
+              "value": 2
+            }
+          ]
+        ],
+        "effects": [
+          {
+            "type": "acceleration",
+            "value": 2000
+          }
+        ],
+        "duration": 1.8
+      }
+    ],
+    "info": [
+      "レース終盤始めのどこかで加速力がわずかに上がる＜差し・中距離＞",
+      "「差し、中距離、終盤前1/4ランダム」、加速2000、持続1.8"
     ]
   },
   {

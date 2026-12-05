@@ -6245,6 +6245,50 @@
     ]
   },
   {
+    "id": 10150,
+    "name": "[トレセン学園]ビリーヴ",
+    "chara": "ビリーヴ",
+    "rarity": 1,
+    "type": "スピード",
+    "skills": [
+      "コーナー加速○",
+      "スプリントギア",
+      "短距離直線○",
+      "善後策",
+      "中盤巧者",
+      "序盤巧者",
+      "瞬発力",
+      "プレリュード"
+    ],
+    "hints": [
+      {
+        "talent": 0,
+        "level": 0,
+        "frequency": 0
+      },
+      {
+        "talent": 1,
+        "level": 0,
+        "frequency": 0
+      },
+      {
+        "talent": 2,
+        "level": 0,
+        "frequency": 0
+      },
+      {
+        "talent": 3,
+        "level": 0,
+        "frequency": 0
+      },
+      {
+        "talent": 4,
+        "level": 0,
+        "frequency": 0
+      }
+    ]
+  },
+  {
     "id": 20001,
     "name": "[やれやれ、お帰り]フジキセキ",
     "chara": "フジキセキ",
@@ -24462,6 +24506,148 @@
         "talent": 4,
         "level": 4,
         "frequency": 100
+      }
+    ]
+  },
+  {
+    "id": 30325,
+    "name": "[繋がる笑顔、ノエルの記憶]ダンツフレーム",
+    "chara": "ダンツフレーム",
+    "rarity": 3,
+    "type": "根性",
+    "skills": [
+      "先行直線○",
+      "先行コーナー○",
+      "素直な一歩",
+      "アグレッシブ",
+      "逸る足取り",
+      "己を信じて",
+      "みなぎる闘志",
+      "余勢を駆って",
+      "押しの一手",
+      "大立ち回り",
+      "憂いなし",
+      "立ち合い",
+      "軌道に乗って"
+    ],
+    "hints": [
+      {
+        "talent": 0,
+        "level": 4,
+        "frequency": 100
+      },
+      {
+        "talent": 1,
+        "level": 4,
+        "frequency": 100
+      },
+      {
+        "talent": 2,
+        "level": 4,
+        "frequency": 100
+      },
+      {
+        "talent": 3,
+        "level": 4,
+        "frequency": 100
+      },
+      {
+        "talent": 4,
+        "level": 4,
+        "frequency": 100
+      }
+    ]
+  },
+  {
+    "id": 30326,
+    "name": "[silent_night.log]エアシャカール",
+    "chara": "エアシャカール",
+    "rarity": 3,
+    "type": "スピード",
+    "skills": [
+      "長距離直線○",
+      "長距離コーナー○",
+      "静かな呼吸",
+      "がむしゃら",
+      "ロックオン",
+      "大急ぎ",
+      "一歩ずつ前へ",
+      "奮闘",
+      "淀みなし",
+      "大志を抱いて",
+      "超長距離回復○",
+      "影より速く",
+      "勝利の糸口"
+    ],
+    "hints": [
+      {
+        "talent": 0,
+        "level": 2,
+        "frequency": 60
+      },
+      {
+        "talent": 1,
+        "level": 2,
+        "frequency": 70
+      },
+      {
+        "talent": 2,
+        "level": 3,
+        "frequency": 80
+      },
+      {
+        "talent": 3,
+        "level": 3,
+        "frequency": 90
+      },
+      {
+        "talent": 4,
+        "level": 4,
+        "frequency": 100
+      }
+    ]
+  },
+  {
+    "id": 30327,
+    "name": "[あたたかな影を並べて]ビリーヴ",
+    "chara": "ビリーヴ",
+    "rarity": 3,
+    "type": "スピード",
+    "skills": [
+      "コーナー加速○",
+      "スプリントギア",
+      "短距離直線○",
+      "善後策",
+      "中盤巧者",
+      "序盤巧者",
+      "瞬発力",
+      "プレリュード"
+    ],
+    "hints": [
+      {
+        "talent": 0,
+        "level": 2,
+        "frequency": 30
+      },
+      {
+        "talent": 1,
+        "level": 2,
+        "frequency": 33
+      },
+      {
+        "talent": 2,
+        "level": 2,
+        "frequency": 36
+      },
+      {
+        "talent": 3,
+        "level": 2,
+        "frequency": 40
+      },
+      {
+        "talent": 4,
+        "level": 2,
+        "frequency": 40
       }
     ]
   }
