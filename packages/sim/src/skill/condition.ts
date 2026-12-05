@@ -622,6 +622,10 @@ function compileCondition(
     case 'is_used_skill_id_with_detail_one':
       return (s) => s.simulation.coolDownMap.has(String(condition.value));
 
+    // 本家 2ddc3fdb（2026-11-30）。全開スパートに入っているか（calculator.ts の fullSpurt）。
+    case 'is_run_at_full_speed':
+      return checkInRaceBool(condition, (s) => s.simulation.fullSpurt);
+
     case 'run_at_full_speed_random':
       return checkInRaceBool(condition, (s) => {
         const position = s.simulation.fullSpurtRandomPosition.get(skill.id);

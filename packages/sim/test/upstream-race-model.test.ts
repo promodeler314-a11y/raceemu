@@ -24,6 +24,7 @@ import type { RaceState } from '../src/state.ts';
  * - `is_activate_other_skill_detail` の値を枠の番号として読む（SkillChecker.kt）→ condition.ts
  * - 出走時スキルをクールダウンの記録に入れる時機（RaceCalculator.kt の `triggerStartSkills`）→ calculator.ts
  * - special 40 / 41 / 42（SkillData.kt）→ types.ts
+ * - `is_run_at_full_speed`（SkillChecker.kt、2026-11-30 の 2ddc3fdb）→ condition.ts
  *
  * 参照値（golden）の作り直しとは別に、挙動の形だけをここで見る。
  */
@@ -413,5 +414,23 @@ describe('灰雪の冠の連鎖（is_activate_other_skill_detail を実データ
   it('2 番の枠が発動しなければ、3 番の枠も発動しない（値をスキル ID ではなく枠の番号として読む）', () => {
     // 2 番の枠の区間を、来ない距離割合にする。値をスキル ID として読むと 3 番は 1 番の発動で通ってしまう。
     for (const trial of [0, 1, 2]) expect(firedInvokes(haiyuki([200, 201]), trial)).toEqual([1]);
+  });
+});
+
+describe('全開スパート中か（is_run_at_full_speed、2026-11-30）', () => {
+  const skill = named('エクラドレの剣閃');
+  const condition = new SkillCondition('is_run_at_full_speed', '==', 1);
+  const stateOf = (fullSpurt: boolean) => ({ simulation: { fullSpurt } }) as unknown as RaceState;
+
+  it('レース中の fullSpurt をそのまま見る', () => {
+    const predicate = compileOne(skill, condition, baseSetting);
+    expect(predicate(stateOf(false))).toBe(false);
+    expect(predicate(stateOf(true))).toBe(true);
+  });
+
+  it('未対応として記録されない', () => {
+    unsupportedConditions.clear();
+    compileOne(skill, condition, baseSetting);
+    expect([...unsupportedConditions]).toEqual([]);
   });
 });
